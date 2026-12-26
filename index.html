@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Boda Abhilash — AI Video Creator</title>
-<meta name="description" content="Boda Abhilash — AI video creator, storyboard artist and video editor. Cinematic AI ads and story-driven video for MPL, ZUDO, Esbeda, Mega We Care, Yodley and Alankar."/>
+<meta name="description" content="Boda Abhilash — AI video creator, storyboard artist and video editor. Cinematic AI ads and story-driven video by an IIT Bhilai student for MPL, ZUDO, Esbeda, Mega We Care, Yodley and Alankar."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -184,6 +184,24 @@ dialog::backdrop{background:rgba(5,5,6,.92)}
 a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .reviews::-webkit-scrollbar-thumb{background:rgba(17,17,17,.18);border-radius:6px}
 .hero .now i{box-shadow:0 0 0 4px var(--gold-soft)}
+/* intro with portrait */
+.hero{grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,72px);align-items:center;padding-bottom:40px}
+.hero .iit{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:22px 0 16px;max-width:none;color:var(--text);font-size:clamp(16px,1.5vw,18px)}
+.hero .iit b{background:var(--text);color:#fff;font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px;letter-spacing:.02em}
+.hero .cl{justify-content:flex-start;margin-top:26px}
+.portrait{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(17,17,17,.45)}
+.portrait img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.portrait figcaption{position:absolute;left:16px;top:16px;padding:7px 14px;border-radius:999px;background:#fff;color:#151515;font-size:14px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin-bottom:44px}
+.facts div{padding:22px 0}
+.facts dt{font-family:var(--serif);font-size:38px;line-height:1;color:var(--gold-2)}
+.facts dd{margin:6px 0 0;font-size:14px;color:var(--text-2)}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .portrait{max-width:420px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div{padding:16px 0}
+}
 /* youtube-style thumbnails: video frame + headline + brand */
 @font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-display:swap}
 .tile.yt{aspect-ratio:16/9;min-height:0;container-type:inline-size;background:#14110d}
@@ -236,12 +254,25 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 <main class="wrap" id="top">
 
   <div class="hero">
-    <h1>Boda<br><em>Abhilash</em></h1>
-    <div>
+    <div class="intro">
       <div class="now"><i aria-hidden="true"></i>Currently at MPL · Forx app</div>
-      <p><strong>AI Video Creator, Storyboard Artist and Video Editor.</strong> Cinematic AI ads and story-driven video for brands across India. Press play on any piece below.</p>
+      <h1>Boda<br><em>Abhilash</em></h1>
+      <p class="iit"><b>IITian</b><span>B.Tech Mechanical Engineering, IIT Bhilai</span></p>
+      <p><strong>AI Video Creator, Storyboard Artist and Video Editor.</strong> Cinematic AI ads and story-driven video for brands across India. I also run an AI creative agency with a team of freelancers.</p>
+      <div class="cl"><a class="ci gold" href="#work">Watch my work</a><a class="ci" href="#contact">Hire me</a></div>
     </div>
+    <figure class="portrait">
+      <img src="thumbs/abhilash.jpg" width="900" height="1200" alt="Boda Abhilash"/>
+      <figcaption>IIT Bhilai</figcaption>
+    </figure>
   </div>
+
+  <dl class="facts">
+    <div><dt>IIT</dt><dd>Bhilai, B.Tech in progress</dd></div>
+    <div><dt>2 yrs</dt><dd>Making AI video</dd></div>
+    <div><dt>8+</dt><dd>Brand campaigns</dd></div>
+    <div><dt>20+</dt><dd>Local businesses served</dd></div>
+  </dl>
 
   <button class="tile feature yt" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
     <img class="frame" alt="" data-thumb="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-size="w1600"/>
@@ -281,7 +312,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
       <div>
         <p>I’m <strong>Boda Abhilash</strong>, an AI Video Creator, Video Editor and Storyboard Artist. With <strong>2 years of consistent experience</strong>, I specialise in crafting cinematic AI advertisements, product commercials and social media content that stop the scroll.</p>
         <p>I currently work with <strong>MPL</strong> on a game story for the Forx app, and run an <strong>independent AI creative agency</strong> with a team of freelancers, delivering end-to-end video production for brands across India, from brief and storyboard to final delivery.</p>
-        <p>I’m also a <strong>B.Tech student at IIT Bhilai</strong>. My work spans health brands, fashion labels, gaming companies, YouTube channels and local businesses.</p>
+        <p>I’m an <strong>IITian</strong>, studying <strong>B.Tech Mechanical Engineering at IIT Bhilai</strong> alongside my client work. My work spans health brands, fashion labels, gaming companies, YouTube channels and local businesses.</p>
         <div class="tags">
           <span class="tag2">AI Video Generation</span><span class="tag2">Cinematic Ads</span><span class="tag2">Storyboard Design</span><span class="tag2">Prompt Engineering</span><span class="tag2">Retention Editing</span><span class="tag2">Sound Design</span><span class="tag2">Higgsfield</span>
         </div>
