@@ -184,27 +184,34 @@ dialog::backdrop{background:rgba(5,5,6,.92)}
 a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .reviews::-webkit-scrollbar-thumb{background:rgba(17,17,17,.18);border-radius:6px}
 .hero .now i{box-shadow:0 0 0 4px var(--gold-soft)}
-/* brand logo covers */
-.tile.cover{background:var(--cv)}
-.cover .brand{position:absolute;left:0;right:0;top:0;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.cover:hover .brand{transform:scale(1.04)}
-.cover .brand img,.cover:hover .brand img{width:64%;height:auto;max-height:70%;object-fit:contain;transform:none}
-.cover .brand.icon img,.cover:hover .brand.icon img{width:40%;border-radius:22%}
-.cover .brand b{color:#fff;font-weight:600;font-size:22px;letter-spacing:.24em;margin-right:-.24em}
-.card .cover .play{top:auto;bottom:9%;margin-top:0}
-.cover .play{background:rgba(20,20,20,.72)}
-.feature.cover .brand{bottom:34%}
-.feature.cover .brand img,.feature.cover:hover .brand img{width:min(44%,440px)}
-.feature.cover .play{top:66%}
-.feature.cover .cap b{color:var(--text)}
-.feature.cover .cap small{color:var(--gold)}
-.feature.cover .cap span{color:var(--text-2)}
+/* youtube-style thumbnails: video frame + headline + brand */
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-display:swap}
+.tile.yt{aspect-ratio:16/9;min-height:0;container-type:inline-size;background:#14110d}
+.yt .frame{position:absolute;inset:0;width:100%;height:100%}
+.yt .blur{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(22px) brightness(.6);max-width:none}
+.yt.pt .frame{left:auto;right:5cqw;width:34cqw;box-shadow:0 0 6cqw rgba(0,0,0,.6)}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.28) 48%,transparent 68%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%);pointer-events:none}
+.yt .logo,.yt .txt,.yt .play{z-index:2}
+.yt .logo{position:absolute;left:4cqw;top:4cqw;height:12cqw;display:flex;align-items:center;padding:1.6cqw 2.2cqw;border-radius:2cqw;background:var(--lg,#fff);box-shadow:0 .6cqw 2cqw rgba(0,0,0,.35)}
+.yt .logo img,.yt:hover .logo img{height:100%;width:auto;object-fit:contain;transform:none}
+.yt .logo.bare{padding:0;background:none;box-shadow:none;height:15cqw}
+.yt .logo.icon{padding:0;overflow:hidden}
+.yt .txt{position:absolute;left:4cqw;bottom:4.2cqw;max-width:60cqw;color:#fff}
+.yt .txt b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:11.5cqw;line-height:1.02;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.55)}
+.yt .txt b{white-space:nowrap}
+.yt .txt b em{display:block;font-style:normal;color:#FFD84A}
+.yt .txt small{display:inline-block;margin-top:2cqw;padding:1cqw 2.2cqw;border-radius:1cqw;background:#FFD84A;color:#151515;font-weight:600;font-size:max(11px,3.1cqw);line-height:1.25}
+.yt .play,.card .yt .play{left:auto;top:auto;right:4cqw;bottom:4.2cqw;margin:0;width:clamp(44px,9cqw,72px);height:clamp(44px,9cqw,72px);background:rgba(15,15,15,.72)}
+.feature.yt .txt b{font-size:9.5cqw}.feature.yt .logo{height:9cqw}.feature.yt .txt small{font-size:max(11px,1.9cqw)}
+.feature-note{margin-top:16px;color:var(--text-2);font-size:15px;max-width:70ch}
+.grid{grid-template-columns:repeat(2,1fr);gap:40px 24px}
+.card.wide{grid-column:1/-1}
+.card.wide .yt .txt b{font-size:9cqw}.card.wide .yt .logo{height:11cqw}.card.wide .yt .txt small{font-size:max(11px,2cqw)}
+.lb-body video{max-width:100%;max-height:100%;border-radius:12px;background:#000}
 @media (max-width:640px){
-  .feature.cover{aspect-ratio:3/4.4}
-  .feature.cover .brand{bottom:56%}
-  .feature.cover .brand img,.feature.cover:hover .brand img{width:66%}
-  .feature.cover .play{top:50%;width:64px;height:64px;margin:-32px 0 0 -32px}
-  .grid{gap:36px}
+  .grid{grid-template-columns:1fr;gap:36px}
+  .feature.yt .txt b{font-size:11.5cqw}.card.wide .yt .txt b{font-size:10.5cqw}
+  .feature.yt .logo{height:12cqw}.card.wide .yt .logo{height:14cqw}
 }
 /* viewer stays dark so the work pops */
 .lb-top{color:#fff}
@@ -236,19 +243,18 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     </div>
   </div>
 
-  <button class="tile feature cover" style="--cv:#fff" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
-    <span class="brand"><img src="thumbs/mpl.png" alt="MPL"/></span>
+  <button class="tile feature yt" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
+    <img class="frame" alt="" data-thumb="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-size="w1600"/>
+    <span class="logo"><img src="thumbs/mpl.png" alt="MPL"/></span>
+    <span class="txt"><b>Game <em>Ad Trailer</em></b><small>MPL · Featured work</small></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-    <span class="cap">
-      <span><small>Featured · MPL</small><b>Ad Trailer</b></span>
-      <span>Made for MPL, where I’m building a story-driven game for the Forx app as AI video creator, storyboard artist and editor.</span>
-    </span>
   </button>
+  <p class="feature-note">Made for MPL, where I’m building a story-driven game for the Forx app as AI video creator, storyboard artist and editor.</p>
 
   <section id="work">
     <div class="head">
       <div><div class="code">Selected work</div><h2 class="h2">Brand films &amp; <em>AI ads</em></h2></div>
-      <p>Six pieces, each concepted, storyboarded, generated and edited end to end.</p>
+      <p>Story episodes, brand films and product ads. Tap any thumbnail to play.</p>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -331,12 +337,13 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   var PLAY='<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
 
   var WORK=[
-    {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',cover:{bg:'#071A52',src:'thumbs/zudo.png',icon:1,word:'ZUDO'},title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',chips:['AI Video','Storyboard','Brand Ad']},
-    {id:'15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa',client:'Esbeda',cover:{bg:'#000',src:'thumbs/esbeda.png'},title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
-    {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',cover:{bg:'#fff',src:'thumbs/mega.png'},title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',chips:['Health Brand','YouTube','Cinematic']},
-    {id:'1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An',client:'Yodley',cover:{bg:'#FDF202',src:'thumbs/yodley.png'},title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
-    {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',cover:{bg:'#fff',src:'thumbs/alankar.png'},title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',chips:['Product Ad','Eyewear','Storyboard']},
-    {id:'1odtgb5cFmHdOvZepDaTxwe7anv7RCNs6',client:'Cinematic scene',title:'Krishna — AI Scene',desc:'Character-driven cinematic sequence focused on mood, lighting and consistency.',chips:['Narrative','Character','Cinematic']}
+    {file:'videos/bulb-chamka-dark-fantasy.mp4',frame:'thumbs/bulb-chamka.jpg',wide:1,client:'Bulb Chamka',title:'Dark Fantasy Story Episode',head:['Dark Fantasy','Episode'],tag:'AI story series · 2 min',logo:'thumbs/bulb-chamka-logo.png',lc:'bare',desc:'Two-minute story episode with consistent characters, creature action and cinematic lighting.',chips:['Story Series','Characters','Action']},
+    {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',head:['Cinematic','Brand Ad'],tag:'AI brand film',logo:'thumbs/zudo.png',lc:'icon',title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',chips:['AI Video','Storyboard','Brand Ad']},
+    {id:'15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa',client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
+    {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',head:['Health','Brand Film'],tag:'Wellness · YouTube',logo:'thumbs/mega.png',title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',chips:['Health Brand','YouTube','Cinematic']},
+    {id:'1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An',client:'Yodley',head:['Snack','Ad'],tag:'Munchies · Social reel',logo:'thumbs/yodley.png',lg:'#FDF202',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
+    {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',head:['Spectacles','Ad'],tag:'Eyewear commercial',logo:'thumbs/alankar.png',title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',chips:['Product Ad','Eyewear','Storyboard']},
+    {id:'1odtgb5cFmHdOvZepDaTxwe7anv7RCNs6',client:'Cinematic scene',head:['Krishna','AI Scene'],tag:'Mythology · Cinematic',title:'Krishna — AI Scene',desc:'Character-driven cinematic sequence focused on mood, lighting and consistency.',chips:['Narrative','Character','Cinematic']}
   ];
   var BOARDS=[
     ['1qO3tqf5ICmwACM40NKhnc4ItoPxlgXAf','Alankar · 01'],['1eEg57ZhslndbvFNVwFL-ktcMn0FZAAxw','Alankar · 02'],['1FF1YK4zvV0Mkr5xziibSCOwrkfACKvgu','Alankar · 03'],
@@ -348,16 +355,16 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function thumb(id,size){return 'https://drive.google.com/thumbnail?id='+id+'&sz='+(size||'w800');}
 
-  // brand logo cover; videos without a brand use their own frame from Drive
+  // youtube-style thumbnail: a frame from the video, a headline and the brand
   function art(w){
-    var c=w.cover;
-    if(!c){return '<img alt="'+esc(w.client+' '+w.title)+'" loading="lazy" data-thumb="'+w.id+'" data-size="w900" data-label="'+esc(w.title.split(' — ')[0])+'"/><span class="shade"></span>';}
-    return '<span class="brand'+(c.icon?' icon':'')+'"><img src="'+c.src+'" alt="'+esc(w.client)+'"/>'+(c.word?'<b>'+esc(c.word)+'</b>':'')+'</span>';
+    return '<img class="frame" alt="" '+(w.frame?'src="'+w.frame+'"':'data-thumb="'+w.id+'" data-size="w1200"')+'/>'
+      +(w.logo?'<span class="logo '+(w.lc||'')+'"'+(w.lg?' style="--lg:'+w.lg+'"':'')+'><img src="'+w.logo+'" alt="'+esc(w.client)+'"/></span>':'')
+      +'<span class="txt"><b>'+esc(w.head[0])+' <em>'+esc(w.head[1])+'</em></b><small>'+esc(w.tag)+'</small></span>'+PLAY;
   }
 
   document.getElementById('grid').innerHTML=WORK.map(function(w){
-    return '<article class="card"><button class="tile'+(w.cover?' cover" style="--cv:'+w.cover.bg:'')+'" data-video="'+w.id+'" data-title="'+esc(w.client+' — '+w.title)+'">'
-      +art(w)+PLAY+'</button>'
+    return '<article class="card'+(w.wide?' wide':'')+'"><button class="tile yt" '+(w.file?'data-file="'+w.file+'"':'data-video="'+w.id+'"')+' data-title="'+esc(w.client+' — '+w.title)+'">'
+      +art(w)+'</button>'
       +'<div class="meta"><div class="client">'+esc(w.client)+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'
       +'<div class="chips">'+w.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div></div></article>';
   }).join('');
@@ -373,10 +380,17 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   // thumbnails with two fallbacks, then a text placeholder
   Array.prototype.forEach.call(document.querySelectorAll('img[data-thumb]'),function(img){
     var id=img.getAttribute('data-thumb'),size=img.getAttribute('data-size')||'w800',step=0;
+    img.onload=function(){
+      if(!img.classList.contains('frame')||img.naturalHeight<=img.naturalWidth){return;}
+      img.onload=null;  // vertical video: whole frame on the right, blurred copy behind
+      var b=new Image();b.src=img.src;b.alt='';b.className='blur';
+      img.parentNode.insertBefore(b,img);img.parentNode.classList.add('pt');
+    };
     img.onerror=function(){
       step++;
       if(step===1){img.src='https://lh3.googleusercontent.com/d/'+id+'='+size;return;}
       img.onerror=null;img.style.display='none';
+      if(img.classList.contains('frame')){return;}
       var ph=document.createElement('span');ph.className='ph';ph.textContent=img.getAttribute('data-label')||img.alt;
       img.parentNode.insertBefore(ph,img);
     };
@@ -386,17 +400,18 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   // lightbox
   var lb=document.getElementById('lb'),body=document.getElementById('lbBody'),title=document.getElementById('lbTitle'),open=document.getElementById('lbOpen'),last=null;
   function show(t){
-    var v=t.getAttribute('data-video'),im=t.getAttribute('data-image'),id=v||im;
+    var v=t.getAttribute('data-video'),im=t.getAttribute('data-image'),f=t.getAttribute('data-file'),id=v||im;
     title.textContent=t.getAttribute('data-title')||'';
-    open.href='https://drive.google.com/file/d/'+id+'/view';
-    if(v){body.innerHTML='<iframe src="https://drive.google.com/file/d/'+v+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title.textContent)+'"></iframe>';}
+    open.href=f||'https://drive.google.com/file/d/'+id+'/view';open.style.display=f?'none':'';
+    if(f){body.innerHTML='<video src="'+f+'" controls autoplay playsinline></video>';}
+    else if(v){body.innerHTML='<iframe src="https://drive.google.com/file/d/'+v+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+esc(title.textContent)+'"></iframe>';}
     else{body.innerHTML='<img alt="'+esc(title.textContent)+'" src="'+thumb(im,'w2000')+'"/>';}
     last=t;
     if(lb.showModal){lb.showModal();}else{window.open(open.href,'_blank');}
   }
   function hide(){body.innerHTML='';if(lb.open){lb.close();}if(last){last.focus();}}
   document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-video],[data-image]');
+    var t=e.target.closest('[data-video],[data-image],[data-file]');
     if(t){e.preventDefault();show(t);return;}
     if(e.target===lb||e.target.id==='lbX'||e.target.classList.contains('lb-body')){hide();}
   });
