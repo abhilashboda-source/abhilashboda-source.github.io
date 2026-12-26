@@ -184,6 +184,28 @@ dialog::backdrop{background:rgba(5,5,6,.92)}
 a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .reviews::-webkit-scrollbar-thumb{background:rgba(17,17,17,.18);border-radius:6px}
 .hero .now i{box-shadow:0 0 0 4px var(--gold-soft)}
+/* brand logo covers */
+.tile.cover{background:var(--cv)}
+.cover .brand{position:absolute;left:0;right:0;top:0;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cover:hover .brand{transform:scale(1.04)}
+.cover .brand img,.cover:hover .brand img{width:64%;height:auto;max-height:70%;object-fit:contain;transform:none}
+.cover .brand.icon img,.cover:hover .brand.icon img{width:40%;border-radius:22%}
+.cover .brand b{color:#fff;font-weight:600;font-size:22px;letter-spacing:.24em;margin-right:-.24em}
+.card .cover .play{top:auto;bottom:9%;margin-top:0}
+.cover .play{background:rgba(20,20,20,.72)}
+.feature.cover .brand{bottom:34%}
+.feature.cover .brand img,.feature.cover:hover .brand img{width:min(44%,440px)}
+.feature.cover .play{top:66%}
+.feature.cover .cap b{color:var(--text)}
+.feature.cover .cap small{color:var(--gold)}
+.feature.cover .cap span{color:var(--text-2)}
+@media (max-width:640px){
+  .feature.cover{aspect-ratio:3/4.4}
+  .feature.cover .brand{bottom:56%}
+  .feature.cover .brand img,.feature.cover:hover .brand img{width:66%}
+  .feature.cover .play{top:50%;width:64px;height:64px;margin:-32px 0 0 -32px}
+  .grid{gap:36px}
+}
 /* viewer stays dark so the work pops */
 .lb-top{color:#fff}
 .lb-top a{color:#F0DDB0}
@@ -214,9 +236,8 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     </div>
   </div>
 
-  <button class="tile feature" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
-    <img alt="MPL ad trailer" data-thumb="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-size="w1600"/>
-    <span class="shade"></span>
+  <button class="tile feature cover" style="--cv:#fff" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
+    <span class="brand"><img src="thumbs/mpl.png" alt="MPL"/></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
     <span class="cap">
       <span><small>Featured · MPL</small><b>Ad Trailer</b></span>
@@ -310,11 +331,11 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   var PLAY='<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
 
   var WORK=[
-    {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',chips:['AI Video','Storyboard','Brand Ad']},
-    {id:'15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa',client:'Esbeda',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
-    {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',chips:['Health Brand','YouTube','Cinematic']},
-    {id:'1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An',client:'Yodley',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
-    {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',chips:['Product Ad','Eyewear','Storyboard']},
+    {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',cover:{bg:'#071A52',src:'thumbs/zudo.png',icon:1,word:'ZUDO'},title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',chips:['AI Video','Storyboard','Brand Ad']},
+    {id:'15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa',client:'Esbeda',cover:{bg:'#000',src:'thumbs/esbeda.png'},title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
+    {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',cover:{bg:'#fff',src:'thumbs/mega.png'},title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',chips:['Health Brand','YouTube','Cinematic']},
+    {id:'1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An',client:'Yodley',cover:{bg:'#FDF202',src:'thumbs/yodley.png'},title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
+    {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',cover:{bg:'#17130B',src:'thumbs/alankar.svg',word:'ALANKAR'},title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',chips:['Product Ad','Eyewear','Storyboard']},
     {id:'1odtgb5cFmHdOvZepDaTxwe7anv7RCNs6',client:'Cinematic scene',title:'Krishna — AI Scene',desc:'Character-driven cinematic sequence focused on mood, lighting and consistency.',chips:['Narrative','Character','Cinematic']}
   ];
   var BOARDS=[
@@ -327,9 +348,16 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function thumb(id,size){return 'https://drive.google.com/thumbnail?id='+id+'&sz='+(size||'w800');}
 
+  // brand logo cover; videos without a brand use their own frame from Drive
+  function art(w){
+    var c=w.cover;
+    if(!c){return '<img alt="'+esc(w.client+' '+w.title)+'" loading="lazy" data-thumb="'+w.id+'" data-size="w900" data-label="'+esc(w.title.split(' — ')[0])+'"/><span class="shade"></span>';}
+    return '<span class="brand'+(c.icon?' icon':'')+'"><img src="'+c.src+'" alt="'+esc(w.client)+'"/>'+(c.word?'<b>'+esc(c.word)+'</b>':'')+'</span>';
+  }
+
   document.getElementById('grid').innerHTML=WORK.map(function(w){
-    return '<article class="card"><button class="tile" data-video="'+w.id+'" data-title="'+esc(w.client+' — '+w.title)+'">'
-      +'<img alt="'+esc(w.client+' '+w.title)+'" loading="lazy" data-thumb="'+w.id+'" data-size="w900" data-label="'+esc(w.client)+'"/><span class="shade"></span>'+PLAY+'</button>'
+    return '<article class="card"><button class="tile'+(w.cover?' cover" style="--cv:'+w.cover.bg:'')+'" data-video="'+w.id+'" data-title="'+esc(w.client+' — '+w.title)+'">'
+      +art(w)+PLAY+'</button>'
       +'<div class="meta"><div class="client">'+esc(w.client)+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'
       +'<div class="chips">'+w.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div></div></article>';
   }).join('');
