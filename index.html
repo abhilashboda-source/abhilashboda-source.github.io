@@ -185,20 +185,27 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .reviews::-webkit-scrollbar-thumb{background:rgba(17,17,17,.18);border-radius:6px}
 .hero .now i{box-shadow:0 0 0 4px var(--gold-soft)}
 /* intro with portrait */
-.hero{grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,72px);align-items:center;padding-bottom:40px}
+.hero{grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:40px}
 .hero .iit{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:22px 0 16px;max-width:none;color:var(--text);font-size:clamp(16px,1.5vw,18px)}
 .hero .iit b{background:var(--text);color:#fff;font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px;letter-spacing:.02em}
 .hero .cl{justify-content:flex-start;margin-top:26px}
-.portrait{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(17,17,17,.45)}
-.portrait img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.portrait{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1/1.08;display:flex;align-items:flex-end;background:linear-gradient(180deg,#efe6d3,#d9c7a3)}
+.portrait img{display:block;width:100%;height:auto}
 .portrait figcaption{position:absolute;left:16px;top:16px;padding:7px 14px;border-radius:999px;background:#fff;color:#151515;font-size:14px;font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin-bottom:44px}
 .facts div{padding:22px 0}
 .facts dt{font-family:var(--serif);font-size:38px;line-height:1;color:var(--gold-2)}
 .facts dd{margin:6px 0 0;font-size:14px;color:var(--text-2)}
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr;padding-top:32px}
-  .portrait{max-width:420px}
+  /* phone: photo stays top right, beside the name */
+  .hero{grid-template-columns:minmax(0,1fr) 46%;column-gap:14px;row-gap:0;padding-top:24px}
+  .hero .intro{display:contents}
+  .hero .intro>*{grid-column:1/-1}
+  .hero .intro>.now{grid-column:1;grid-row:1;align-self:end;align-items:flex-start;font-size:10.5px;letter-spacing:.1em;line-height:1.5;margin-bottom:10px}
+  .hero .intro>.now i{flex:none;margin-top:4px}
+  .hero .intro>h1{grid-column:1;grid-row:2;align-self:start;font-size:clamp(36px,10.6vw,60px)}
+  .hero .portrait{grid-column:2;grid-row:1/span 2;border-radius:16px}
+  .portrait figcaption{display:none}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div{padding:16px 0}
 }
@@ -262,7 +269,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
       <div class="cl"><a class="ci gold" href="#work">Watch my work</a><a class="ci" href="#contact">Hire me</a></div>
     </div>
     <figure class="portrait">
-      <img src="thumbs/abhilash.jpg" width="900" height="1200" alt="Boda Abhilash"/>
+      <img src="thumbs/abhilash-cut.webp" width="900" height="920" alt="Boda Abhilash"/>
       <figcaption>IIT Bhilai</figcaption>
     </figure>
   </div>
