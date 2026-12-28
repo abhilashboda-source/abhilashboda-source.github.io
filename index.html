@@ -241,7 +241,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   .bn-t h2{font-size:34px;margin-bottom:8px}.bn-t h2 em{display:inline}
   .bn-t .m,.bn-t .d{font-size:14px}.bn-t .d{margin-bottom:14px}
   .bn-go{width:100%}
-  .bn-d{left:28px;right:28px;bottom:16px}.bn-d .dot{width:86px}.bn-p{margin-left:auto;order:3}
+  .bn-d{left:28px;right:28px;bottom:16px}.bn-d .dot{width:76px}.bn-p{margin-left:auto;order:3}
 }
 /* moving client strip */
 .clients{margin:0 0 52px}
@@ -322,8 +322,12 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     <div class="bn-m"><img class="bn-v" alt="" data-thumb="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-size="w1600"/></div>
     <div class="bn-t"><h2>Munchies <em>Snack Ad</em></h2><p class="m">Yodley · Brand ad · Social reel</p><p class="d">A snack ad made in Yodley’s bright, playful style for social media.</p><button class="bn-go" data-video="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-title="Yodley — Munchies Brand Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
   </div>
+  <div class="bn-s" data-secs="6">
+    <div class="bn-m"><img class="bn-v" alt="" data-thumb="15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa" data-size="w1600"/></div>
+    <div class="bn-t"><h2>Handbag <em>Product Ad</em></h2><p class="m">Esbeda · Fashion ad · Amazon</p><p class="d">A product film for Esbeda’s Amazon listing, matched to the brand’s premium look.</p><button class="bn-go" data-video="15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa" data-title="Esbeda — Fashion &amp; Lifestyle AI Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
   </div>
-  <div class="bn-d"><button class="bn-p" aria-label="Pause banner">❚❚</button><button class="dot" aria-label="Show Bulb Chamka"><img src="thumbs/bulb-chamka.jpg" alt=""/></button><button class="dot" aria-label="Show Yodley"><img data-thumb="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-size="w400" alt=""/></button></div>
+  </div>
+  <div class="bn-d"><button class="bn-p" aria-label="Pause banner">❚❚</button><button class="dot" aria-label="Show Bulb Chamka"><img src="thumbs/bulb-chamka.jpg" alt=""/></button><button class="dot" aria-label="Show Yodley"><img data-thumb="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-size="w400" alt=""/></button><button class="dot" aria-label="Show Esbeda"><img data-thumb="15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa" data-size="w400" alt=""/></button></div>
 </div>
 
 <main class="wrap">
@@ -552,8 +556,10 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   function to(i){n=(i+S.length)%S.length;var v=S[n].querySelector('video');if(v){v.currentTime=0;}run();}
   function go(k){to(n+k);}
   Array.prototype.forEach.call(bn.querySelectorAll('video'),function(v){v.muted=true;v.addEventListener('ended',function(){go(1);});});
-  var y=bn.querySelector('.yod img');function tall(){if(y.naturalHeight>y.naturalWidth&&!S[1].classList.contains('tall')){S[1].classList.add('tall');var k=new Image();k.src=y.src;k.alt='';k.className='bk';y.parentNode.insertBefore(k,y);}}
-  y.addEventListener('load',tall);if(y.complete){tall();}
+  Array.prototype.forEach.call(bn.querySelectorAll('img.bn-v'),function(y){
+    function tall(){var s=y.closest('.bn-s');if(y.naturalHeight>y.naturalWidth&&!s.classList.contains('tall')){s.classList.add('tall');var k=new Image();k.src=y.src;k.alt='';k.className='bk';y.parentNode.insertBefore(k,y);}}
+    y.addEventListener('load',tall);if(y.complete){tall();}
+  });
   Array.prototype.forEach.call(D,function(d,i){d.onclick=function(){to(i);};});
   P.onclick=function(){off=!off;run();};
   var x=null;bn.addEventListener('touchstart',function(e){x=e.touches[0].clientX;},{passive:true});
