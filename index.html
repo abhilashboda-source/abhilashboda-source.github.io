@@ -185,7 +185,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .reviews::-webkit-scrollbar-thumb{background:rgba(17,17,17,.18);border-radius:6px}
 .hero .now i{box-shadow:0 0 0 4px var(--gold-soft)}
 /* intro with portrait */
-.hero{grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:40px}
+.hero{padding-top:clamp(28px,4vw,52px);grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:40px}
 .hero .iit{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:22px 0 16px;max-width:none;color:var(--text);font-size:clamp(16px,1.5vw,18px)}
 .hero .iit b{background:var(--text);color:#fff;font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px;letter-spacing:.02em}
 .hero .cl{justify-content:flex-start;margin-top:26px}
@@ -209,6 +209,27 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div{padding:16px 0}
 }
+/* autoplay video banner */
+.bn{position:relative;overflow:hidden;background:#0d0d0f;height:min(60vh,52vw);min-height:300px;touch-action:pan-y}
+.bn-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.bn-s.on{opacity:1;visibility:visible}
+.bn-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn-s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%);pointer-events:none}
+.bn-s.yod{background:#FDF202}
+.bn-s.tall{background:#1b8bb0}.bn-s.tall .bn-v{left:auto;right:12%;width:auto;aspect-ratio:9/16}
+.bn-t{position:absolute;z-index:2;left:max(28px,calc(50vw - var(--max)/2 + 28px));bottom:clamp(56px,8vh,76px);color:#fff}
+.bn-t p{margin:0 0 6px;font-size:15px;font-weight:600;color:#fff}
+.bn-t h2{margin:0 0 18px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,5.2vw,72px);line-height:1.04;color:#fff}
+.bn-t h2 em{display:block;font-style:normal;color:#FFD84A}
+.bn-go{min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#151515;font-size:15px;font-weight:600}
+.bn-a{position:absolute;z-index:3;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(255,255,255,.82);color:#151515;font-size:26px;line-height:40px;text-align:center}
+.bn-a.l{left:16px}.bn-a.r{right:16px}
+.bn-d{position:absolute;z-index:3;right:20px;bottom:8px;display:flex;align-items:center}
+.bn-d button{width:32px;height:44px;display:grid;place-items:center;color:#fff;font-size:12px}
+.bn-d .dot::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #fff}
+.bn-d .dot.on::before{background:#fff}
+@media (max-width:760px){.bn{height:66vw;min-height:250px}.bn-a{top:auto;bottom:8px;margin:0;width:40px;height:40px;line-height:36px}.bn-a.l{left:28px}.bn-a.r{left:76px;right:auto}.bn-t{left:28px;bottom:62px}.bn-t h2{margin-bottom:12px;font-size:31px}.bn-t p{font-size:14px;margin-bottom:3px}.bn-s.tall .bn-v{right:4%}}
+@media (min-width:761px) and (max-width:1330px){.bn-t{left:84px}}
 /* moving client strip */
 .clients{margin:0 0 52px}
 .clients-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -278,7 +299,20 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   </div>
 </header>
 
-<main class="wrap" id="top">
+<div class="bn" id="top" role="region" aria-label="Featured videos">
+  <div class="bn-s on" data-secs="0">
+    <video class="bn-v" muted playsinline preload="auto" poster="thumbs/banner-bulb-chamka.jpg" src="videos/banner-bulb-chamka.mp4" aria-hidden="true"></video>
+    <div class="bn-t"><p>Bulb Chamka</p><h2>Dark Fantasy <em>Episode</em></h2><button class="bn-go" data-file="videos/bulb-chamka-dark-fantasy.mp4" data-title="Bulb Chamka — Dark Fantasy Story Episode">Watch full episode</button></div>
+  </div>
+  <div class="bn-s yod" data-secs="6">
+    <img class="bn-v" alt="" data-thumb="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-size="w1600"/>
+    <div class="bn-t"><p>Yodley</p><h2>Munchies <em>Snack Ad</em></h2><button class="bn-go" data-video="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-title="Yodley — Munchies Brand Ad">Watch the ad</button></div>
+  </div>
+  <button class="bn-a l" aria-label="Previous video">‹</button><button class="bn-a r" aria-label="Next video">›</button>
+  <div class="bn-d"><button class="bn-p" aria-label="Pause banner">❚❚</button><button class="dot" aria-label="Show Bulb Chamka"></button><button class="dot" aria-label="Show Yodley"></button></div>
+</div>
+
+<main class="wrap">
 
   <div class="hero">
     <div class="intro">
@@ -486,6 +520,36 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     if(e.target===lb||e.target.id==='lbX'||e.target.classList.contains('lb-body')){hide();}
   });
   lb.addEventListener('close',function(){body.innerHTML='';});
+})();
+
+// video banner: next slide when the clip ends (or after a few seconds for a still)
+(function(){
+  var bn=document.querySelector('.bn'),S=bn.querySelectorAll('.bn-s'),D=bn.querySelectorAll('.dot'),P=bn.querySelector('.bn-p'),n=0,tm,seen=true;
+  var off=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function run(){
+    clearTimeout(tm);
+    Array.prototype.forEach.call(S,function(s,i){
+      var v=s.querySelector('video');s.classList.toggle('on',i===n);D[i].classList.toggle('on',i===n);
+      if(v){if(i===n&&!off&&seen){var p=v.play();if(p&&p.catch){p.catch(function(){tm=setTimeout(function(){go(1);},6000);});}}else{v.pause();}}
+      else if(i===n&&!off&&seen){tm=setTimeout(function(){go(1);},(+s.getAttribute('data-secs')||6)*1000);}
+    });
+    P.textContent=off?'▶':'❚❚';P.setAttribute('aria-label',off?'Play banner':'Pause banner');
+  }
+  function to(i){n=(i+S.length)%S.length;var v=S[n].querySelector('video');if(v){v.currentTime=0;}run();}
+  function go(k){to(n+k);}
+  Array.prototype.forEach.call(bn.querySelectorAll('video'),function(v){v.muted=true;v.addEventListener('ended',function(){go(1);});});
+  var y=bn.querySelector('.yod img');function tall(){if(y.naturalHeight>y.naturalWidth){S[1].classList.add('tall');}}
+  y.addEventListener('load',tall);if(y.complete){tall();}
+  bn.querySelector('.l').onclick=function(){go(-1);};bn.querySelector('.r').onclick=function(){go(1);};
+  Array.prototype.forEach.call(D,function(d,i){d.onclick=function(){to(i);};});
+  P.onclick=function(){off=!off;run();};
+  var x=null;bn.addEventListener('touchstart',function(e){x=e.touches[0].clientX;},{passive:true});
+  bn.addEventListener('touchend',function(e){if(x===null){return;}var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45){go(d<0?1:-1);}},{passive:true});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){var s=e[0].isIntersecting;if(s!==seen){seen=s;run();}},{threshold:.15}).observe(bn);}
+  var lb=document.getElementById('lb');
+  bn.addEventListener('click',function(e){if(e.target.closest('.bn-go')){seen=false;run();}});
+  lb.addEventListener('close',function(){if(!seen){seen=bn.getBoundingClientRect().bottom>60;run();}});
+  run();
 })();
 
 (function(){var b=document.querySelector('.mq-btn'),m=document.querySelector('.mq');b.addEventListener('click',function(){var p=m.classList.toggle('off');b.textContent=p?'Play':'Pause';b.setAttribute('aria-pressed',p)})})();
