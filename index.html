@@ -267,8 +267,8 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .track b{font-size:25px;white-space:nowrap}.track span{text-align:right}
 @media (max-width:760px){.offer{grid-template-columns:1fr}.offer>div,.offer>div+div{padding:24px 0;border-left:0}.offer>div+div{border-top:1px solid var(--line-2)}}
 /* work groups */
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
-.cat{position:relative;display:block;aspect-ratio:4/4.6;border-radius:24px;overflow:hidden;background:#0b0c10;color:#fff;text-align:left;outline-offset:5px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.cat{position:relative;display:block;aspect-ratio:16/11;border-radius:24px;overflow:hidden;background:#0b0c10;color:#fff;text-align:left;outline-offset:5px}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cat::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent 58%)}
 .cat.on::after{box-shadow:inset 0 0 0 4px #FFD84A}
@@ -300,15 +300,9 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .clip{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.clip.on{opacity:1}
 .tile.yt .clip{z-index:1}.tile.yt .logo,.tile.yt .txt,.tile.yt .play{z-index:3}
 .tile.yt:has(.clip)::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 65%);pointer-events:none}
-@media (max-width:760px){.cats{grid-template-columns:1fr 1fr;gap:12px}.cats .cat{aspect-ratio:4/5;border-radius:18px}.cats .cat:first-child{grid-column:1/-1;aspect-ratio:16/10}.cat-t{left:16px;right:14px;bottom:70px}.cats .cat:first-child .cat-t{bottom:18px;right:74px}.cat i{right:14px;bottom:14px;width:42px;height:42px}.cat-t small{font-size:14px}.reel{margin:0 -14px;padding:32px 18px;border-radius:22px}.reel-g,.ask{grid-template-columns:1fr}.ask li,.ask li+li{padding:20px 0 12px;border-left:0}.ask li+li{border-top:1px solid #30333d}}
-.lock{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
-.lock a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/10;padding:20px;border:1px solid #30333d;border-radius:16px;background:#15171d}
-.lock svg{position:absolute;right:18px;top:18px;width:24px;height:24px;color:#FFD84A}
-.lock b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.5vw,34px);line-height:1.08}.lock em{display:block;font-style:normal;color:#FFD84A}
-.lock span{margin-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-.lock a:hover{border-color:#FFD84A}
+@media (max-width:760px){.cats{grid-template-columns:1fr 1fr;gap:12px}.cats .cat{aspect-ratio:4/5;border-radius:18px}.cat-t{left:16px;right:14px;bottom:70px}.cat i{right:14px;bottom:14px;width:42px;height:42px}.cat-t small{font-size:14px}.reel{margin:0 -14px;padding:32px 18px;border-radius:22px}.reel-g,.ask{grid-template-columns:1fr}.ask li,.ask li+li{padding:20px 0 12px;border-left:0}.ask li+li{border-top:1px solid #30333d}}
 .reel{padding:clamp(18px,3vw,36px)}.reel-g{gap:24px}.group{margin-top:0}.grid,.grid.ugc{gap:24px}
-@media (max-width:760px){.reel{padding:16px}.reel-g,.grid{gap:14px}.lock{grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.lock a{aspect-ratio:3/4;padding:12px 10px}.lock b{font-size:17px}.lock span{font-size:13px}.lock svg{right:10px;top:12px;width:20px;height:20px}}
+@media (max-width:760px){.reel{padding:16px}.reel-g,.grid{gap:14px}}
 /* moving client strip */
 .clients{margin:0 0 52px}
 .clients-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -441,18 +435,15 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
         <img src="thumbs/bulb-chamka.jpg" alt=""/><video class="clip" muted loop playsinline preload="none" data-src="videos/banner-bulb-chamka.mp4" aria-hidden="true"></video>
         <span class="cat-t"><b>Micro dramas</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
       </button>
-      <a class="cat cat-u" id="cat-ugc" href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20I%20need%20a%20UGC%20video." target="_blank" rel="noopener"><span class="cat-t"><b>UGC videos</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i></a>
       <button class="cat" data-cat="ads" aria-expanded="false" aria-controls="ads">
         <img src="thumbs/esbeda-frame.jpg" alt=""/><video class="clip" muted loop playsinline preload="none" data-src="videos/banner-esbeda.mp4" aria-hidden="true"></video>
-        <span class="cat-t"><b>Other videos</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
+        <span class="cat-t"><b>Product ads</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
       </button>
     </div>
     <div class="reel" id="dramas">
       <div class="reel-g" id="g-drama"></div>
-      <div class="lock"><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20Hindi%20drama%20sample%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Hindi <em>Drama</em></b><span>Ask to watch</span></a><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20period%20drama%20sample%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Period <em>Drama</em></b><span>Ask to watch</span></a><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20interactive%20story%20sample%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Interactive <em>Story</em></b><span>Ask to watch</span></a></div>
     </div>
     <div class="group" id="ads" hidden><div class="grid" id="g-ads"></div></div>
-    <div class="group" id="ugc" hidden><div class="grid ugc" id="g-ugc"></div></div>
   </section>
 
 
@@ -568,12 +559,10 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
       +art(w)+(w.clip?'<video class="clip" muted loop playsinline preload="none" data-src="'+w.clip+'" aria-hidden="true"></video>':'')+'</button>'
       +'</article>';
   }
-  // sec: 'drama', 'ugc' or nothing for ad films. The UGC section shows itself once it has a video.
-  [['g-drama','drama'],['g-ads',undefined],['g-ugc','ugc']].forEach(function(g){
+  // sec 'drama' goes under Micro dramas, everything else under Product ads
+  [['g-drama','drama'],['g-ads',undefined]].forEach(function(g){
     var l=WORK.filter(function(w){return w.sec===g[1];});
     document.getElementById(g[0]).innerHTML=l.map(card).join('');
-    if(g[1]==='ugc'&&l.length){ // turns the UGC card from a contact link into a category
-      var u=document.getElementById('cat-ugc');u.setAttribute('data-cat','ugc');u.setAttribute('role','button');}
   });
 
   document.getElementById('boards').innerHTML=BOARDS.map(function(b){
