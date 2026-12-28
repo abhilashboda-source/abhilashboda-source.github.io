@@ -4,7 +4,17 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Boda Abhilash — AI Video Creator</title>
-<meta name="description" content="Boda Abhilash — AI video creator, storyboard artist and video editor. Cinematic AI ads and story-driven video by an IIT Bhilai student for MPL, ZUDO, Esbeda, Mega We Care, Yodley and Alankar."/>
+<meta name="description" content="Boda Abhilash, AI video creator and storyboard artist. AI micro-dramas, ad films and storyboards for MPL, Bulb Chamka, Esbeda, Yodley and more. IIT Bhilai. Open to freelance and remote projects."/>
+<link rel="canonical" href="https://abhilashboda-source.github.io/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://abhilashboda-source.github.io/"/>
+<meta property="og:title" content="Boda Abhilash — AI Video Creator"/>
+<meta property="og:description" content="AI micro-dramas, ad films and storyboards for MPL, Bulb Chamka, Esbeda, Yodley and more. IIT Bhilai. Open to freelance and remote projects."/>
+<meta property="og:image" content="https://abhilashboda-source.github.io/thumbs/share.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M24 18l24 14-24 14z' fill='%23FFD84A'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -244,6 +254,18 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   .bn-go{width:100%}
   .bn-d{left:28px;right:28px;bottom:16px}.bn-d .dot{width:76px}.bn-p{margin-left:auto;order:3}
 }
+/* what I do */
+.offer{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.offer>div{display:flex;flex-direction:column;align-items:flex-start;padding:28px 32px 28px 0}
+.offer>div+div{border-left:1px solid var(--line-2);padding-left:32px}
+.offer h3{margin:0 0 10px;font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.15}
+.offer p{margin:0 0 18px;font-size:16px;line-height:1.55;color:var(--text-2)}
+.ex{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:auto;font-size:15px;font-weight:600;color:var(--gold);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.ex svg{width:13px;height:13px;fill:currentColor}
+.ex:hover{color:var(--text)}
+.card .role{margin-top:8px;color:var(--text-2)}.card .role b{font-weight:600;color:var(--text)}
+.track b{font-size:25px;white-space:nowrap}.track span{text-align:right}
+@media (max-width:760px){.offer{grid-template-columns:1fr}.offer>div,.offer>div+div{padding:24px 0;border-left:0}.offer>div+div{border-top:1px solid var(--line-2)}}
 /* moving client strip */
 .clients{margin:0 0 52px}
 .clients-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -339,7 +361,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
       <h1>Boda<br><em>Abhilash</em></h1>
       <p class="iit"><b>IITian</b><span>B.Tech Mechanical Engineering, IIT Bhilai</span></p>
       <p><strong>AI Video Creator, Storyboard Artist and Video Editor.</strong> Cinematic AI ads and story-driven video for brands across India. Open to freelance and remote projects.</p>
-      <div class="cl"><a class="ci gold" href="#work">Watch my work</a><a class="ci" href="#contact">Hire me</a></div>
+      <div class="cl"><a class="ci gold" href="#work">Watch my work</a><a class="ci" href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20video." target="_blank" rel="noopener">WhatsApp me</a><a class="ci" href="Boda_Abhilash_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
     </div>
     <figure class="portrait">
       <img src="thumbs/abhilash-cut.webp" width="900" height="920" alt="Boda Abhilash"/>
@@ -376,10 +398,19 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 
   <section id="work">
     <div class="head">
-      <div><div class="code">Selected work</div><h2 class="h2">Brand films &amp; <em>AI ads</em></h2></div>
+      <div><div class="code">Selected work</div><h2 class="h2">Stories, brand films &amp; <em>AI ads</em></h2></div>
       <p>Story episodes, brand films and product ads. Tap any thumbnail to play.</p>
     </div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="hire">
+    <div class="head"><div><div class="code">Work with me</div><h2 class="h2">What I <em>can make</em></h2></div></div>
+    <div class="offer">
+      <div><h3>Micro-drama episodes</h3><p>AI story episodes of up to about two minutes, with the same characters and look from the first shot to the last.</p><button class="ex" data-file="videos/bulb-chamka-dark-fantasy.mp4" data-title="Bulb Chamka — Dark Fantasy Story Episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch an episode</button></div>
+      <div><h3>Ad films and product videos</h3><p>AI ads for Amazon, YouTube and social reels, made around your product and your brand’s style.</p><button class="ex" data-file="videos/yodley-munchies.mp4" data-title="Yodley — Munchies Brand Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch an ad</button></div>
+      <div><h3>Storyboards</h3><p>A frame-by-frame plan you can approve before production starts, so there are fewer changes later.</p><a class="ex" href="#storyboards">See storyboards</a></div>
+    </div>
   </section>
 
   <section id="storyboards">
@@ -402,20 +433,21 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     <div class="head"><div><div class="code">Who I am</div><h2 class="h2">AI Video Creator &amp; <em>Storyboard Artist</em></h2></div></div>
     <div class="about">
       <div>
-        <p>I’m <strong>Boda Abhilash</strong>, an AI Video Creator, Video Editor and Storyboard Artist. With <strong>2 years of consistent experience</strong>, I specialise in crafting cinematic AI advertisements, product commercials and social media content that stop the scroll.</p>
+        <p>I’m <strong>Boda Abhilash</strong>, an AI Video Creator, Video Editor and Storyboard Artist. For <strong>two years</strong> I’ve been turning scripts and briefs into finished AI video: story episodes, ad films and product commercials.</p>
         <p>I currently work with <strong>MPL</strong> on a game story for the Forx app, and make micro-drama episodes for <strong>Bulb Chamka</strong>. I handle each video myself, from brief and storyboard to final edit, and I’m open to freelance and remote projects.</p>
-        <p>I’m an <strong>IITian</strong>, studying <strong>B.Tech Mechanical Engineering at IIT Bhilai</strong> alongside my client work. My work spans health brands, fashion labels, gaming companies, YouTube channels and local businesses.</p>
+        <p>I’m an <strong>IITian</strong>, studying <strong>B.Tech Mechanical Engineering at IIT Bhilai</strong> alongside my client work.</p>
         <div class="tags">
           <span class="tag2">AI Video Generation</span><span class="tag2">Cinematic Ads</span><span class="tag2">Storyboard Design</span><span class="tag2">Prompt Engineering</span><span class="tag2">Retention Editing</span><span class="tag2">Sound Design</span><span class="tag2">Higgsfield</span><span class="tag2">Seedance</span><span class="tag2">Kling</span>
         </div>
       </div>
       <div class="tracks">
-        <div class="track"><b>MPL</b><span>Current — Game story, Forx app</span></div>
-        <div class="track"><b>20+</b><span>Local Business Clients Served</span></div>
-        <div class="track"><b>8+</b><span>National Brand Campaigns</span></div>
-        <div class="track"><b>2 Yrs</b><span>Consistent AI Video Creation</span></div>
-        <div class="track"><b>IIT</b><span>Bhilai — B.Tech (Pursuing)</span></div>
+        <div class="track"><b>MPL</b><span>Game story for the Forx app, since Sep 2026</span></div>
+        <div class="track"><b>Bulb Chamka</b><span>AI micro-drama episodes, freelance, current</span></div>
+        <div class="track"><b>Brand films</b><span>ZUDO, Esbeda, Mega We Care, Yodley, Alankar</span></div>
+        <div class="track"><b>Your History</b><span>Documentary videos for YouTube</span></div>
+        <div class="track"><b>Local ads</b><span>20+ businesses, through Fiverr and direct</span></div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -436,11 +468,13 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   <section id="contact">
     <div class="contact">
       <h2>Ready to create<br><em>something cinematic?</em></h2>
-      <p>Brand campaign, social reel or a full AI video production. Tell me what you’re making.</p>
+      <p>Send me your script, product or idea, with the length and deadline you need. I’m open to freelance and remote projects.</p>
       <div class="cl">
-       <a class="ci gold" href="mailto:babhilash@iitbhilai.ac.in">babhilash@iitbhilai.ac.in</a>
+       <a class="ci gold" href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20video." target="_blank" rel="noopener">WhatsApp me</a>
+        <a class="ci" href="mailto:babhilash@iitbhilai.ac.in">babhilash@iitbhilai.ac.in</a>
         <a class="ci" href="tel:+916304242179">+91 6304242179</a>
         <a class="ci" href="https://drive.google.com/drive/folders/104L1-3d5g_VvTs2nv1U2__C422c32KQ5" target="_blank" rel="noopener">All files on Drive ↗</a>
+        <a class="ci" href="Boda_Abhilash_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
     </div>
   </section>
@@ -460,13 +494,13 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   var PLAY='<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
 
   var WORK=[
-    {file:'videos/bulb-chamka-dark-fantasy.mp4',frame:'thumbs/bulb-chamka.jpg',wide:1,client:'Bulb Chamka',title:'Dark Fantasy Story Episode',head:['Dark Fantasy','Episode'],tag:'AI story series · 2 min',logo:'thumbs/bulb-chamka-logo.png',lc:'bare',desc:'Two-minute story episode with consistent characters, creature action and cinematic lighting.',chips:['Story Series','Characters','Action']},
-    {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',head:['Cinematic','Brand Ad'],tag:'AI brand film',logo:'thumbs/zudo.png',lc:'icon',title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',chips:['AI Video','Storyboard','Brand Ad']},
-    {file:'videos/esbeda-handbag.mp4',frame:'thumbs/esbeda-frame.jpg',client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
-    {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',head:['Health','Brand Film'],tag:'Wellness · YouTube',logo:'thumbs/mega.png',title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',chips:['Health Brand','YouTube','Cinematic']},
-    {file:'videos/yodley-munchies.mp4',frame:'thumbs/yodley-frame.jpg',client:'Yodley',head:['Snack','Ad'],tag:'Munchies · Social reel',logo:'thumbs/yodley.png',lg:'#FDF202',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
-    {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',head:['Spectacles','Ad'],tag:'Eyewear commercial',logo:'thumbs/alankar.png',title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',chips:['Product Ad','Eyewear','Storyboard']},
-    {id:'1odtgb5cFmHdOvZepDaTxwe7anv7RCNs6',client:'Cinematic scene',head:['Krishna','AI Scene'],tag:'Mythology · Cinematic',title:'Krishna — AI Scene',desc:'Character-driven cinematic sequence focused on mood, lighting and consistency.',chips:['Narrative','Character','Cinematic']}
+    {file:'videos/bulb-chamka-dark-fantasy.mp4',frame:'thumbs/bulb-chamka.jpg',wide:1,client:'Bulb Chamka',title:'Dark Fantasy Story Episode',head:['Dark Fantasy','Episode'],tag:'AI story series · 2 min',logo:'thumbs/bulb-chamka-logo.png',lc:'bare',desc:'Two-minute story episode with consistent characters, creature action and cinematic lighting.',role:'AI video and edit'},
+    {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',head:['Cinematic','Brand Ad'],tag:'AI brand film',logo:'thumbs/zudo.png',lc:'icon',title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',role:'Concept, storyboard, AI video and edit'},
+    {file:'videos/esbeda-handbag.mp4',frame:'thumbs/esbeda-frame.jpg',client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',role:'Storyboard, AI video and edit'},
+    {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',head:['Health','Brand Film'],tag:'Wellness · YouTube',logo:'thumbs/mega.png',title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',role:'Storyboard, AI video and edit'},
+    {file:'videos/yodley-munchies.mp4',frame:'thumbs/yodley-frame.jpg',client:'Yodley',head:['Snack','Ad'],tag:'Munchies · Social reel',logo:'thumbs/yodley.png',lg:'#FDF202',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',role:'Storyboard, AI video and edit'},
+    {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',head:['Spectacles','Ad'],tag:'Eyewear commercial',logo:'thumbs/alankar.png',title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',role:'Storyboard, AI video and edit'},
+    {id:'1odtgb5cFmHdOvZepDaTxwe7anv7RCNs6',client:'Cinematic scene',head:['Krishna','AI Scene'],tag:'Mythology · Cinematic',title:'Krishna — AI Scene',desc:'Character-driven cinematic sequence focused on mood, lighting and consistency.',role:'AI video and edit'}
   ];
   var BOARDS=[
     ['1qO3tqf5ICmwACM40NKhnc4ItoPxlgXAf','Alankar · 01'],['1eEg57ZhslndbvFNVwFL-ktcMn0FZAAxw','Alankar · 02'],['1FF1YK4zvV0Mkr5xziibSCOwrkfACKvgu','Alankar · 03'],
@@ -489,7 +523,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     return '<article class="card'+(w.wide?' wide':'')+'"><button class="tile yt" '+(w.file?'data-file="'+w.file+'"':'data-video="'+w.id+'"')+' data-title="'+esc(w.client+' — '+w.title)+'">'
       +art(w)+'</button>'
       +'<div class="meta"><div class="client">'+esc(w.client)+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'
-      +'<div class="chips">'+w.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div></div></article>';
+      +'<p class="role"><b>My role:</b> '+esc(w.role)+'</p></div></article>';
   }).join('');
 
   document.getElementById('boards').innerHTML=BOARDS.map(function(b){
