@@ -210,7 +210,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   .facts div{padding:16px 0}
 }
 /* autoplay video banner, streaming-app style: whole picture on the right, details on the left */
-.bn{position:relative;overflow:hidden;background:#0b0c10;color:#fff;touch-action:pan-y;--h:clamp(400px,min(68vh,48vw),680px)}
+.bn{position:relative;overflow:hidden;background:#0b0c10;color:#fff;touch-action:pan-y;--h:clamp(380px,min(62vh,46vw),680px);padding-bottom:92px}
 .bn-w{display:grid}
 .bn-s{grid-area:1/1;position:relative;height:var(--h);opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
 .bn-s.on{opacity:1;visibility:visible}
@@ -218,25 +218,26 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .bn-v{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:right center}
 .bn-m .bk{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(26px) brightness(.55)}
 .tall .bn-m .bn-v{object-position:78% center}
-.bn-m::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,#0b0c10 0,rgba(11,12,16,.86) 16%,rgba(11,12,16,.35) 38%,transparent 56%),linear-gradient(0deg,#0b0c10 0,rgba(11,12,16,.35) 14%,transparent 30%);pointer-events:none}
-.bn-t{position:absolute;z-index:3;left:max(28px,calc(50vw - var(--max)/2 + 28px));bottom:clamp(40px,6vh,64px);width:min(400px,40vw)}
-.bn-t h2{margin:0 0 14px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,4.6vw,64px);line-height:1.04;color:#fff}
+.bn-m::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,#0b0c10 0,rgba(11,12,16,.8) 9%,rgba(11,12,16,.25) 21%,transparent 32%),linear-gradient(0deg,#0b0c10 0,transparent 7%);pointer-events:none}
+.bn-t{position:absolute;z-index:3;left:max(28px,calc(50vw - var(--max)/2 + 28px));bottom:clamp(20px,4vh,40px);width:min(330px,29vw)}
+.bn-t h2{margin:0 0 14px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.1vw,60px);line-height:1.04;color:#fff}
 .bn-t h2 em{display:block;font-style:normal;color:#FFD84A}
 .bn-t .m{margin:0 0 10px;font-size:15px;font-weight:600;color:#fff}
 .bn-t .d{margin:0 0 20px;font-size:15px;line-height:1.5;color:#c9ccd4}
 .bn-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;border-radius:10px;background:#fff;color:#111;font-size:16px;font-weight:600}
 .bn-go svg{width:16px;height:16px;fill:currentColor}
 .bn-go:hover{background:#FFD84A}
-.bn-d{position:absolute;z-index:4;right:28px;bottom:22px;display:flex;align-items:center;gap:10px}
+.bn-d{position:absolute;z-index:4;right:28px;bottom:14px;display:flex;align-items:center;gap:10px}
 .bn-d .dot{width:112px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.62;background:#1c1e25;transition:opacity .25s}
 .bn-d .dot img{display:block;width:100%;height:100%;object-fit:cover}
 .bn-d .dot.on{border-color:#fff;opacity:1}
 .bn-p{width:44px;height:44px;border-radius:50%;background:rgba(11,12,16,.6);color:#fff;font-size:12px}
 @media (max-width:760px){
+  .bn{padding-bottom:0}
   .bn-s{height:auto;padding-bottom:84px}
   .bn-m{position:relative;width:100%;height:auto}
   .bn-v{position:absolute;inset:0}
-  .bn-m::after{background:linear-gradient(0deg,#0b0c10 0,transparent 26%)}
+  .bn-m::after{background:linear-gradient(0deg,#0b0c10 0,transparent 9%)}
   .bn-t{position:static;width:auto;padding:10px 28px 0}
   .bn-t h2{font-size:34px;margin-bottom:8px}.bn-t h2 em{display:inline}
   .bn-t .m,.bn-t .d{font-size:14px}.bn-t .d{margin-bottom:14px}
@@ -319,15 +320,15 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     <div class="bn-t"><h2>Dark Fantasy <em>Episode</em></h2><p class="m">Bulb Chamka · AI story series · 2 min</p><p class="d">A cursed creature, a knight in moonlit armour and one fight in the ruins. Made with AI, start to finish.</p><button class="bn-go" data-file="videos/bulb-chamka-dark-fantasy.mp4" data-title="Bulb Chamka — Dark Fantasy Story Episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
   </div>
   <div class="bn-s yod" data-secs="6">
-    <div class="bn-m"><img class="bn-v" alt="" data-thumb="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-size="w1600"/></div>
-    <div class="bn-t"><h2>Munchies <em>Snack Ad</em></h2><p class="m">Yodley · Brand ad · Social reel</p><p class="d">A snack ad made in Yodley’s bright, playful style for social media.</p><button class="bn-go" data-video="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-title="Yodley — Munchies Brand Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
+    <div class="bn-m"><video class="bn-v" muted playsinline preload="none" poster="thumbs/banner-yodley.jpg" src="videos/banner-yodley.mp4" aria-hidden="true"></video></div>
+    <div class="bn-t"><h2>Munchies <em>Snack Ad</em></h2><p class="m">Yodley · Brand ad · Social reel</p><p class="d">A snack ad made in Yodley’s bright, playful style for social media.</p><button class="bn-go" data-file="videos/yodley-munchies.mp4" data-title="Yodley — Munchies Brand Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
   </div>
   <div class="bn-s" data-secs="6">
-    <div class="bn-m"><img class="bn-v" alt="" data-thumb="15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa" data-size="w1600"/></div>
-    <div class="bn-t"><h2>Handbag <em>Product Ad</em></h2><p class="m">Esbeda · Fashion ad · Amazon</p><p class="d">A product film for Esbeda’s Amazon listing, matched to the brand’s premium look.</p><button class="bn-go" data-video="15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa" data-title="Esbeda — Fashion &amp; Lifestyle AI Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
+    <div class="bn-m"><video class="bn-v" muted playsinline preload="none" poster="thumbs/banner-esbeda.jpg" src="videos/banner-esbeda.mp4" aria-hidden="true"></video></div>
+    <div class="bn-t"><h2>Handbag <em>Product Ad</em></h2><p class="m">Esbeda · Fashion ad · Amazon</p><p class="d">A product film for Esbeda’s Amazon listing, matched to the brand’s premium look.</p><button class="bn-go" data-file="videos/esbeda-handbag.mp4" data-title="Esbeda — Fashion &amp; Lifestyle AI Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch now</button></div>
   </div>
   </div>
-  <div class="bn-d"><button class="bn-p" aria-label="Pause banner">❚❚</button><button class="dot" aria-label="Show Bulb Chamka"><img src="thumbs/bulb-chamka.jpg" alt=""/></button><button class="dot" aria-label="Show Yodley"><img data-thumb="1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An" data-size="w400" alt=""/></button><button class="dot" aria-label="Show Esbeda"><img data-thumb="15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa" data-size="w400" alt=""/></button></div>
+  <div class="bn-d"><button class="bn-p" aria-label="Pause banner">❚❚</button><button class="dot" aria-label="Show Bulb Chamka"><img src="thumbs/bulb-chamka.jpg" alt=""/></button><button class="dot" aria-label="Show Yodley"><img src="thumbs/yodley-frame.jpg" alt=""/></button><button class="dot" aria-label="Show Esbeda"><img src="thumbs/esbeda-frame.jpg" alt=""/></button></div>
 </div>
 
 <main class="wrap">
@@ -461,9 +462,9 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   var WORK=[
     {file:'videos/bulb-chamka-dark-fantasy.mp4',frame:'thumbs/bulb-chamka.jpg',wide:1,client:'Bulb Chamka',title:'Dark Fantasy Story Episode',head:['Dark Fantasy','Episode'],tag:'AI story series · 2 min',logo:'thumbs/bulb-chamka-logo.png',lc:'bare',desc:'Two-minute story episode with consistent characters, creature action and cinematic lighting.',chips:['Story Series','Characters','Action']},
     {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',head:['Cinematic','Brand Ad'],tag:'AI brand film',logo:'thumbs/zudo.png',lc:'icon',title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',chips:['AI Video','Storyboard','Brand Ad']},
-    {id:'15p2fI1fcT6KxfBhyq7TwoPuvNaGcFBEa',client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
+    {file:'videos/esbeda-handbag.mp4',frame:'thumbs/esbeda-frame.jpg',client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',chips:['Fashion','E-commerce','AI Video']},
     {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',head:['Health','Brand Film'],tag:'Wellness · YouTube',logo:'thumbs/mega.png',title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',chips:['Health Brand','YouTube','Cinematic']},
-    {id:'1B-LB5H2Ve7pIpWQCQw9K9NVy5xIvQ2An',client:'Yodley',head:['Snack','Ad'],tag:'Munchies · Social reel',logo:'thumbs/yodley.png',lg:'#FDF202',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
+    {file:'videos/yodley-munchies.mp4',frame:'thumbs/yodley-frame.jpg',client:'Yodley',head:['Snack','Ad'],tag:'Munchies · Social reel',logo:'thumbs/yodley.png',lg:'#FDF202',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',chips:['Snacks','Social Reel','AI Edit']},
     {id:'1mjnQmLrdd-96BUtrUhZdmPJHObedQr73',client:'Alankar',head:['Spectacles','Ad'],tag:'Eyewear commercial',logo:'thumbs/alankar.png',title:'Spectacles Commercial',desc:'Visually rich product commercial for Alankar’s eyewear collection.',chips:['Product Ad','Eyewear','Storyboard']},
     {id:'1odtgb5cFmHdOvZepDaTxwe7anv7RCNs6',client:'Cinematic scene',head:['Krishna','AI Scene'],tag:'Mythology · Cinematic',title:'Krishna — AI Scene',desc:'Character-driven cinematic sequence focused on mood, lighting and consistency.',chips:['Narrative','Character','Cinematic']}
   ];
@@ -548,6 +549,7 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     clearTimeout(tm);
     Array.prototype.forEach.call(S,function(s,i){
       var v=s.querySelector('video');s.classList.toggle('on',i===n);D[i].classList.toggle('on',i===n);
+      if(v&&i===(n+1)%S.length){v.preload='auto';}
       if(v){if(i===n&&!off&&seen){var p=v.play();if(p&&p.catch){p.catch(function(){tm=setTimeout(function(){go(1);},6000);});}}else{v.pause();}}
       else if(i===n&&!off&&seen){tm=setTimeout(function(){go(1);},(+s.getAttribute('data-secs')||6)*1000);}
     });
