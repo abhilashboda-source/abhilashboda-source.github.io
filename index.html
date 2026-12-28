@@ -276,6 +276,8 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 /* fixed height, natural width: nothing is cropped */
 .nf{--rh:clamp(150px,17vw,220px)}
 #storyboards{--rh:clamp(240px,27vw,350px)}
+#reviews{--rh:clamp(330px,34vw,440px)}
+.brands .clients{margin:0;padding:30px 0 0}.brands .mq{border-bottom:0}
 .pc{position:relative;flex:none;scroll-snap-align:start;color:#fff;text-align:left}
 .pc img{display:block;height:var(--rh);width:auto;min-width:calc(var(--rh)*.5);max-width:86vw;object-fit:contain;border-radius:10px;background:#1c1e25;transition:filter .25s}
 .pc svg{position:absolute;right:12px;top:calc(var(--rh) - 50px);width:38px;height:38px;padding:11px 10px 11px 12px;border-radius:50%;background:rgba(0,0,0,.72);fill:#fff}
@@ -377,10 +379,25 @@ header a[href="#contact"]{border-color:#FFD84A!important;color:#FFD84A!important
   <div class="bn-d"><button class="bn-p" aria-label="Pause banner">❚❚</button><button class="dot" aria-label="Show Bulb Chamka"><img src="thumbs/bulb-chamka.jpg" alt=""/></button><button class="dot" aria-label="Show Yodley"><img src="thumbs/yodley-frame.jpg" alt=""/></button><button class="dot" aria-label="Show Esbeda"><img src="thumbs/esbeda-frame.jpg" alt=""/></button></div>
 </div>
 
+<div class="wrap brands">
+  <div class="clients" id="clients">
+    <div class="clients-top">
+      <div><div class="code">My clients</div><h2>Brands I’ve <em>made videos for</em></h2></div>
+      <button class="mq-btn" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <div class="mq"><div class="mq-in">
+        <ul><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt="MPL"/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt="Esbeda"/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt="Mega We Care"/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt="Yodley"/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt="Alankar Optical Centre"/></li></ul>
+        <ul aria-hidden=true><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt=""/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt=""/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt=""/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt=""/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt=""/></li></ul>
+        <ul aria-hidden=true><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt=""/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt=""/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt=""/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt=""/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt=""/></li></ul>
+    </div></div>
+  </div>
+</div>
+
 <section class="nf" id="work" aria-label="My videos">
   <div class="nf-r" id="dramas"><h2>Micro dramas</h2><div class="nf-w"><button class="nf-a p" aria-label="Scroll Micro dramas back" hidden>‹</button><div class="nf-l" id="r-drama"></div><button class="nf-a n" aria-label="Scroll Micro dramas forward" hidden>›</button></div></div>
   <div class="nf-r" id="ads"><h2>Product ads</h2><div class="nf-w"><button class="nf-a p" aria-label="Scroll Product ads back" hidden>‹</button><div class="nf-l" id="r-ads"></div><button class="nf-a n" aria-label="Scroll Product ads forward" hidden>›</button></div></div>
   <div class="nf-r" id="storyboards"><h2>Storyboards</h2><div class="nf-w"><button class="nf-a p" aria-label="Scroll Storyboards back" hidden>‹</button><div class="nf-l" id="boards"></div><button class="nf-a n" aria-label="Scroll Storyboards forward" hidden>›</button></div></div>
+  <div class="nf-r" id="reviews"><h2>What clients say</h2><div class="nf-w"><button class="nf-a p" aria-label="Scroll reviews back" hidden>‹</button><div class="nf-l" id="rev"></div><button class="nf-a n" aria-label="Scroll reviews forward" hidden>›</button></div></div>
 </section>
 
 <main class="wrap">
@@ -406,17 +423,6 @@ header a[href="#contact"]{border-color:#FFD84A!important;color:#FFD84A!important
     <div><dt>20+</dt><dd>Local businesses served</dd></div>
   </dl>
 
-  <div class="clients" id="clients">
-    <div class="clients-top">
-      <div><div class="code">My clients</div><h2>Brands I’ve <em>made videos for</em></h2></div>
-      <button class="mq-btn" type="button" aria-pressed="false">Pause</button>
-    </div>
-    <div class="mq"><div class="mq-in">
-        <ul><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt="MPL"/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt="Esbeda"/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt="Mega We Care"/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt="Yodley"/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt="Alankar Optical Centre"/></li></ul>
-        <ul aria-hidden=true><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt=""/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt=""/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt=""/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt=""/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt=""/></li></ul>
-        <ul aria-hidden=true><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt=""/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt=""/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt=""/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt=""/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt=""/></li></ul>
-    </div></div>
-  </div>
 
 
 
@@ -424,13 +430,7 @@ header a[href="#contact"]{border-color:#FFD84A!important;color:#FFD84A!important
 
 
 
-  <section id="reviews">
-    <div class="head">
-      <div><div class="code">Client feedback</div><h2 class="h2">What clients <em>say</em></h2></div>
-      <p>Messages from clients after delivery. Scroll sideways, tap to read.</p>
-    </div>
-    <div class="reviews" id="rev"></div>
-  </section>
+
 
   <section id="about">
     <div class="head"><div><div class="code">Who I am</div><h2 class="h2">AI Video Creator &amp; <em>Storyboard Artist</em></h2></div></div>
