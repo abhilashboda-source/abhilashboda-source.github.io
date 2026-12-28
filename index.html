@@ -301,6 +301,14 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .tile.yt .clip{z-index:1}.tile.yt .logo,.tile.yt .txt,.tile.yt .play{z-index:3}
 .tile.yt:has(.clip)::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 65%);pointer-events:none}
 @media (max-width:760px){.cats{grid-template-columns:1fr 1fr;gap:12px}.cats .cat{aspect-ratio:4/5;border-radius:18px}.cats .cat:first-child{grid-column:1/-1;aspect-ratio:16/10}.cat-t{left:16px;right:14px;bottom:70px}.cats .cat:first-child .cat-t{bottom:18px;right:74px}.cat i{right:14px;bottom:14px;width:42px;height:42px}.cat-t small{font-size:14px}.reel{margin:0 -14px;padding:32px 18px;border-radius:22px}.reel-g,.ask{grid-template-columns:1fr}.ask li,.ask li+li{padding:20px 0 12px;border-left:0}.ask li+li{border-top:1px solid #30333d}}
+.lock{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.lock a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/10;padding:20px;border:1px solid #30333d;border-radius:16px;background:#15171d}
+.lock svg{position:absolute;right:18px;top:18px;width:24px;height:24px;color:#FFD84A}
+.lock b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.5vw,34px);line-height:1.08}.lock em{display:block;font-style:normal;color:#FFD84A}
+.lock span{margin-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.lock a:hover{border-color:#FFD84A}
+.reel{padding:clamp(18px,3vw,36px)}.reel-g{gap:24px}.group{margin-top:0}.grid,.grid.ugc{gap:24px}
+@media (max-width:760px){.reel{padding:16px}.reel-g,.grid{gap:14px}.lock{grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.lock a{aspect-ratio:3/4;padding:12px 10px}.lock b{font-size:17px}.lock span{font-size:13px}.lock svg{right:10px;top:12px;width:20px;height:20px}}
 /* moving client strip */
 .clients{margin:0 0 52px}
 .clients-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -423,49 +431,30 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     </div></div>
   </div>
 
-  <button class="tile feature yt" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
-    <img class="frame" alt="" data-thumb="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-size="w1600"/>
-    <span class="logo"><img src="thumbs/mpl.png" alt="MPL"/></span>
-    <span class="txt"><b>Game <em>Ad Trailer</em></b><small>MPL · Featured work</small></span>
-    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-  </button>
-  <p class="feature-note">Made for MPL, where I’m building a story-driven game for the Forx app as AI video creator, storyboard artist and editor.</p>
 
   <section id="work">
     <div class="head">
-      <div><div class="code">Selected work</div><h2 class="h2">Stories, brand films &amp; <em>AI ads</em></h2></div>
-      <p>Pick a card to see the videos inside.</p>
+      <div><div class="code">Selected work</div><h2 class="h2">My <em>videos</em></h2></div>
     </div>
     <div class="cats">
       <button class="cat on" data-cat="dramas" aria-expanded="true" aria-controls="dramas">
         <img src="thumbs/bulb-chamka.jpg" alt=""/><video class="clip" muted loop playsinline preload="none" data-src="videos/banner-bulb-chamka.mp4" aria-hidden="true"></video>
-        <span class="cat-t"><b>Micro dramas</b><small>2 to watch, 3 on request</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
+        <span class="cat-t"><b>Micro dramas</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
       </button>
-      <a class="cat cat-u" id="cat-ugc" href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20I%20need%20a%20UGC%20video." target="_blank" rel="noopener"><span class="cat-t"><b>UGC videos</b><small>Tell me what you need</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i></a>
+      <a class="cat cat-u" id="cat-ugc" href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20I%20need%20a%20UGC%20video." target="_blank" rel="noopener"><span class="cat-t"><b>UGC videos</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i></a>
       <button class="cat" data-cat="ads" aria-expanded="false" aria-controls="ads">
         <img src="thumbs/esbeda-frame.jpg" alt=""/><video class="clip" muted loop playsinline preload="none" data-src="videos/banner-esbeda.mp4" aria-hidden="true"></video>
-        <span class="cat-t"><b>Brand ads</b><small>5 brand videos</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
+        <span class="cat-t"><b>Other videos</b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i>
       </button>
     </div>
     <div class="reel" id="dramas">
-      <h3 class="reel-h">Micro <em>dramas</em></h3>
-      <p class="reel-p">Story episodes with real emotion, dialogue and the same characters in every shot.</p>
       <div class="reel-g" id="g-drama"></div>
-      <ul class="ask"><li><h4>Hindi family drama</h4><p class="m">Vertical episode, 80 seconds</p><p>Dialogue-led scene in a haveli, with three characters.</p><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20Hindi%20drama%20sample%3F" target="_blank" rel="noopener">Ask to watch</a></li><li><h4>English period drama</h4><p class="m">Vertical episode, 100 seconds</p><p>A palace, a maid and a prince, in candlelight.</p><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20period%20drama%20sample%3F" target="_blank" rel="noopener">Ask to watch</a></li><li><h4>Interactive story</h4><p class="m">Choice-based episode</p><p>The viewer picks what happens next.</p><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20interactive%20story%20sample%3F" target="_blank" rel="noopener">Ask to watch</a></li></ul>
-      <p class="reel-n">These three are client episodes, so I share them privately.</p>
+      <div class="lock"><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20Hindi%20drama%20sample%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Hindi <em>Drama</em></b><span>Ask to watch</span></a><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20period%20drama%20sample%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Period <em>Drama</em></b><span>Ask to watch</span></a><a href="https://wa.me/916304242179?text=Hi%20Abhilash%2C%20can%20you%20share%20your%20interactive%20story%20sample%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Interactive <em>Story</em></b><span>Ask to watch</span></a></div>
     </div>
-    <div class="group" id="ads" hidden><h3 class="group-h">Ad films and <em>product videos</em></h3><div class="grid" id="g-ads"></div></div>
-    <div class="group" id="ugc" hidden><h3 class="group-h">UGC <em>videos</em></h3><div class="grid ugc" id="g-ugc"></div></div>
+    <div class="group" id="ads" hidden><div class="grid" id="g-ads"></div></div>
+    <div class="group" id="ugc" hidden><div class="grid ugc" id="g-ugc"></div></div>
   </section>
 
-  <section id="hire">
-    <div class="head"><div><div class="code">Work with me</div><h2 class="h2">What I <em>can make</em></h2></div></div>
-    <div class="offer">
-      <div><h3>Micro-drama episodes</h3><p>AI story episodes of up to about two minutes, with the same characters and look from the first shot to the last.</p><button class="ex" data-file="videos/bulb-chamka-dark-fantasy.mp4" data-title="Bulb Chamka — Dark Fantasy Story Episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch an episode</button></div>
-      <div><h3>Ad films and product videos</h3><p>AI ads for Amazon, YouTube and social reels, made around your product and your brand’s style.</p><button class="ex" data-file="videos/yodley-munchies.mp4" data-title="Yodley — Munchies Brand Ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch an ad</button></div>
-      <div><h3>Storyboards</h3><p>A frame-by-frame plan you can approve before production starts, so there are fewer changes later.</p><a class="ex" href="#storyboards">See storyboards</a></div>
-    </div>
-  </section>
 
   <section id="storyboards">
     <div class="head">
@@ -549,7 +538,8 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 
   var WORK=[
     {file:'videos/bulb-chamka-dark-fantasy.mp4',frame:'thumbs/bulb-chamka.jpg',clip:'videos/banner-bulb-chamka.mp4',sec:'drama',wide:1,client:'Bulb Chamka',title:'Dark Fantasy Story Episode',head:['Dark Fantasy','Episode'],tag:'AI story series · 2 min',logo:'thumbs/bulb-chamka-logo.png',lc:'bare',desc:'Two-minute story episode with consistent characters, creature action and cinematic lighting.',role:'AI video and edit'},
-    {file:'videos/esbeda-handbag.mp4',frame:'thumbs/esbeda-frame.jpg',clip:'videos/banner-esbeda.mp4',wide:1,client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',role:'Storyboard, AI video and edit'},
+    {id:'1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897',client:'MPL',title:'Game Ad Trailer',head:['Game','Ad Trailer'],tag:'MPL · Trailer',logo:'thumbs/mpl.png'},
+    {file:'videos/esbeda-handbag.mp4',frame:'thumbs/esbeda-frame.jpg',clip:'videos/banner-esbeda.mp4',client:'Esbeda',head:['Handbag','Product Ad'],tag:'Fashion · Amazon',logo:'thumbs/esbeda.png',lg:'#000',title:'Fashion & Lifestyle AI Ad',desc:'Product showcase film for Amazon, matched to Esbeda’s premium brand identity.',role:'Storyboard, AI video and edit'},
     {id:'1_NX3iLTh7o2ie1D6BeByILAW165FU06U',client:'ZUDO',head:['Cinematic','Brand Ad'],tag:'AI brand film',logo:'thumbs/zudo.png',lc:'icon',title:'Cinematic AI Ad Campaign',desc:'End-to-end cinematic AI advertisement, from concept and storyboard to final delivery.',role:'Concept, storyboard, AI video and edit'},
     {id:'1PPSuVUmvhjouK0DUWh05489omBqKqFAY',client:'Mega We Care',head:['Health','Brand Film'],tag:'Wellness · YouTube',logo:'thumbs/mega.png',title:'Health & Wellness Brand Film',desc:'Promotional brand video for YouTube with cinematic product storytelling.',role:'Storyboard, AI video and edit'},
     {file:'videos/yodley-munchies.mp4',frame:'thumbs/yodley-frame.jpg',clip:'videos/banner-yodley.mp4',client:'Yodley',head:['Snack','Ad'],tag:'Munchies · Social reel',logo:'thumbs/yodley.png',lg:'#FDF202',title:'Munchies Brand Ad',desc:'Snack brand advertisement edited to Yodley’s tone, built for social performance.',role:'Storyboard, AI video and edit'},
@@ -576,15 +566,14 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   function card(w){
     return '<article class="card'+(w.wide?' wide':'')+'"><button class="tile yt" '+(w.file?'data-file="'+w.file+'"':'data-video="'+w.id+'"')+' data-title="'+esc(w.client+' — '+w.title)+'">'
       +art(w)+(w.clip?'<video class="clip" muted loop playsinline preload="none" data-src="'+w.clip+'" aria-hidden="true"></video>':'')+'</button>'
-      +'<div class="meta"><div class="client">'+esc(w.client)+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'
-      +'<p class="role"><b>My role:</b> '+esc(w.role)+'</p></div></article>';
+      +'</article>';
   }
   // sec: 'drama', 'ugc' or nothing for ad films. The UGC section shows itself once it has a video.
   [['g-drama','drama'],['g-ads',undefined],['g-ugc','ugc']].forEach(function(g){
     var l=WORK.filter(function(w){return w.sec===g[1];});
     document.getElementById(g[0]).innerHTML=l.map(card).join('');
     if(g[1]==='ugc'&&l.length){ // turns the UGC card from a contact link into a category
-      var u=document.getElementById('cat-ugc');u.setAttribute('data-cat','ugc');u.setAttribute('role','button');u.querySelector('small').textContent=l.length+(l.length>1?' videos':' video');}
+      var u=document.getElementById('cat-ugc');u.setAttribute('data-cat','ugc');u.setAttribute('role','button');}
   });
 
   document.getElementById('boards').innerHTML=BOARDS.map(function(b){
