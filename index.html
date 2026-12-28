@@ -209,6 +209,26 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div{padding:16px 0}
 }
+/* moving client strip */
+.clients{margin:0 0 52px}
+.clients-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.clients h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0}
+.clients h2 em{font-style:italic;color:var(--gold-2)}
+.clients .code{margin-bottom:8px}
+.mq-btn{flex:none;min-width:84px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;font-size:14px;color:var(--text-2)}
+.mq-btn:hover{border-color:var(--gold);color:var(--gold)}
+.mq{overflow:hidden;margin:0 calc(50% - 50vw);padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mq-in{background:var(--bg);display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq.off .mq-in{animation-play-state:paused}
+.mq ul{display:flex;align-items:center;flex:none;list-style:none;margin:0;padding:0}
+.mq li{display:flex;align-items:center;gap:14px;flex:none;margin-right:clamp(44px,6vw,88px);font-size:21px;font-weight:600;color:var(--text);white-space:nowrap}
+.mq img{display:block;width:auto;height:60px}
+.mq img.w{height:72px;mix-blend-mode:multiply}
+.mq img.b{border-radius:10px}
+.mq img.i{border-radius:14px}
+@keyframes mq{to{transform:translateX(-33.3333%)}}
+@media (max-width:760px){.mq{padding:20px 0}.mq img{height:46px}.mq img.w{height:56px}.mq li{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq ul[aria-hidden]{display:none}.mq-btn{display:none}}
 /* youtube-style thumbnails: video frame + headline + brand */
 @font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-display:swap}
 .tile.yt{aspect-ratio:16/9;min-height:0;container-type:inline-size;background:#14110d}
@@ -280,6 +300,18 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     <div><dt>8+</dt><dd>Brand campaigns</dd></div>
     <div><dt>20+</dt><dd>Local businesses served</dd></div>
   </dl>
+
+  <div class="clients" id="clients">
+    <div class="clients-top">
+      <div><div class="code">My clients</div><h2>Brands I’ve <em>made videos for</em></h2></div>
+      <button class="mq-btn" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <div class="mq"><div class="mq-in">
+        <ul><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt="MPL"/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt="Esbeda"/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt="Mega We Care"/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt="Yodley"/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt="Alankar Optical Centre"/></li></ul>
+        <ul aria-hidden=true><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt=""/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt=""/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt=""/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt=""/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt=""/></li></ul>
+        <ul aria-hidden=true><li><img class="w" src="thumbs/mpl.png" width="592" height="262" alt=""/></li><li><img class="i" src="thumbs/bulb-chamka-logo.png" width="360" height="360" alt=""/><span>Bulb Chamka</span></li><li><img class="b" src="thumbs/esbeda.png" width="326" height="174" alt=""/></li><li><img class="i" src="thumbs/zudo.png" width="470" height="470" alt=""/><span>ZUDO</span></li><li><img class="w" src="thumbs/mega.png" width="396" height="304" alt=""/></li><li><img class="b" src="thumbs/yodley.png" width="508" height="270" alt=""/></li><li><img class="w" src="thumbs/alankar.png" width="670" height="375" alt=""/></li></ul>
+    </div></div>
+  </div>
 
   <button class="tile feature yt" data-video="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-title="MPL — Ad Trailer">
     <img class="frame" alt="" data-thumb="1xHmN6aOUO1HrHagbe6Rb2g8tnWRUY897" data-size="w1600"/>
@@ -455,6 +487,8 @@ a.ci.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
   });
   lb.addEventListener('close',function(){body.innerHTML='';});
 })();
+
+(function(){var b=document.querySelector('.mq-btn'),m=document.querySelector('.mq');b.addEventListener('click',function(){var p=m.classList.toggle('off');b.textContent=p?'Play':'Pause';b.setAttribute('aria-pressed',p)})})();
 </script>
 </body>
 </html>
